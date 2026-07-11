@@ -1,33 +1,33 @@
 import mongoose from "mongoose";
 
 const staffSchema = new mongoose.Schema({
-  companyId: {
+  companyIdDetails: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Company",
     default: null,
+  },
+  companyId: {
+    type: String,
+    required: false,
+    default: ""
   },
   photo: {
     type: String,
     required: false,
     default: "",
   },
-  firstname: {
+  name: {
     type: String,
-    required: true,
+    required: false,
     trim: true,
   },
-  lastname: {
-    type: String,
-    required: true,
-    trim: true,
-  },
-  mobileNumber: {
+  phoneNumber: {
     type: Number,
-    required: true,
+    required: false,
   },
   additionalNumber: {
     type: Number,
-    required: true,
+    required: false,
   },
   email: {
     type: String,

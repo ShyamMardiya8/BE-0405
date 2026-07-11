@@ -15,9 +15,9 @@ export const formRepo = {
       throw new ApiErrorHandler(error.message, 500);
     }
   },
-  readForm: async (params) => {
+  readForm: async (companyId) => {
     try {
-      const fetchedFormDataFromDB = await Form.find({});
+      const fetchedFormDataFromDB = await Form.find({companyId});
       if (!fetchedFormDataFromDB) {
         throw new ApiErrorHandler(errMessage.read, 404);
       }

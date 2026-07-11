@@ -1,6 +1,11 @@
 import mongoose from "mongoose";
 
 const formSchema = new mongoose.Schema({
+  companyId: {
+      type: String,
+      required: false,
+      default: ""
+  },
   staffId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Staff"

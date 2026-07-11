@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 
 export const GET = wrapHandler(async (req) => {
   await auth(req);
-  const fetchedClientData = await clientService.readClient();
+  const companyId = req.companyId;
+  const fetchedClientData = await clientService.readClient(companyId);
   return NextResponse.json(
     new ResponseHandler("Fetched Successfully", 200, fetchedClientData, true),
     { status: 200 },

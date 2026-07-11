@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const customerSettingSchema = new mongoose.Schema(
   {
-    companyId: {
+    companyDetails: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Company",
     required: true,

@@ -34,11 +34,12 @@ const authSlice = createSlice({
       .addCase(services.loginUser.fulfilled, (state, action) => {
         state.loading = false;
         if (action.payload && action.payload.data) {
-          const { user, token } = action.payload.data;
+          const { user, accessToken, refreshToken } = action.payload.data;
           state.user = user;
-          state.token = token;
+          state.accessToken = accessToken;
+          state.refreshToken = refreshToken
           if (typeof window !== "undefined") {
-            localStorage.setItem("token", token);
+            localStorage.setItem("token", accessToken);
             if (action.payload.data.refreshToken) {
               localStorage.setItem(
                 "refreshToken",

@@ -16,9 +16,13 @@ export const PUT = wrapHandler(async (req) => {
   if (!id) {
     throw new ApiErrorHandler("Visit ID is required", 400);
   }
-
   const body = await req.json();
-  const validatedData = validateBody(body, visitUpdateSchema);
+  const companyId = req.companyId;
+  const updatedBody = {
+    ...body,
+    companyId
+  }
+  const validatedData = validateBody(updatedBody, visitUpdateSchema);
   const updatedRecord = await visitService.updateVisit(id, validatedData);
   return NextResponse.json(
     new ResponseHandler("Updated Successfully", 200, updatedRecord, true),

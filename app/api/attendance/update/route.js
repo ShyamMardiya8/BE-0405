@@ -29,7 +29,12 @@ export const PUT = wrapHandler(async (req) => {
   }
 
   const body = await req.json();
-  const validatedData = validateBody(body, attendanceUpdateSchema);
+  const companyId = req.companyId;
+  const updatedBody = {
+    ...body,
+    companyId
+  }
+  const validatedData = validateBody(updatedBody, attendanceUpdateSchema);
   const updatedRecord = await attendanceService.updateAttendance(
     target,
     validatedData,

@@ -11,9 +11,9 @@ export const formService = {
       throw new ApiErrorHandler(error.message, 500);
     }
   },
-  readForm: async (params) => {
+  readForm: async (companyId) => {
     try {
-      const fetchFormData = await formRepo.readForm();
+      const fetchFormData = await formRepo.readForm(companyId);
       return fetchFormData;
     } catch (error) {
       console.error(error);
