@@ -98,8 +98,7 @@ export default function RegisterPage() {
 
     const payload = {
       photo: photo.trim(),
-      firstname: firstname.trim(),
-      lastname: lastname.trim(),
+      name: firstname.trim() + lastname.trim(),
       email,
       password: Number(password),
       mobileNumber: Number(mobileNumber),

@@ -1,19 +1,77 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import services from "@/app/features";
+import { customerState } from "@/app/redux/Slices/clientSlice";
+import CommonTable from "@/app/components/CommonTable";
 
 export default function CustomersPage() {
+  const dispatch = useDispatch();
+  const { clients = [], loading = false } = useSelector(customerState) || {};
+  console.info("🚀 ~ CustomersPage ~ clients:", clients)
+
+  useEffect(() => {
+    dispatch(services.fetchClients());
+  }, [dispatch]);
+
+  const columns = [
+    { key: "name", label: "Name", sortable: true },
+    { key: "email", label: "Email", sortable: true },
+    { key: "phoneNumber", label: "Phone Number", sortable: true },
+    { key: "location", label: "Location", sortable: true },
+    { key: "website", label: "Website", sortable: true },
+  ];
+
+  const formFields = [
+    { name: "name", label: "Name", type: "text", required: true },
+    { name: "email", label: "Email", type: "email", required: true },
+    { name: "phoneNumber", label: "Phone Number", type: "number", required: true },
+    { name: "location", label: "Location", type: "text", required: true },
+    { name: "website", label: "Website", type: "text", required: true },
+  ];
+
+  const handleSave = async (item, mode) => {
+    if (mode === "create") {
+      // Validate that phoneNumber is a number
+      const payload = {
+        ...item,
+        phoneNumber: Number(item.phoneNumber)
+      };
+      await dispatch(services.createClient(payload)).unwrap();
+    } else {
+      const clientId = item._id || item.id;
+      const payload = {
+        name: item.name,
+        email: item.email,
+        phoneNumber: Number(item.phoneNumber),
+        location: item.location,
+        website: item.website,
+      };
+      await dispatch(services.updateClient({ clientId, clientData: payload })).unwrap();
+    }
+    dispatch(services.fetchClients());
+  };
+
+  const handleDelete = async (item) => {
+    const clientId = item._id || item.id;
+    await dispatch(services.deleteClient(clientId)).unwrap();
+    dispatch(services.fetchClients());
+  };
+
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-12 text-center space-y-4 shadow-sm animate-fadeIn">
-      <div className="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto">
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-        </svg>
-      </div>
-      <h2 className="text-xl font-bold text-slate-900">Customers Module</h2>
-      <p className="text-xs text-slate-500 max-w-md mx-auto">
-        Welcome to the Customers panel. Maintain client databases and building information records.
-      </p>
+    <div className="space-y-6">
+      <CommonTable
+        title="Customers"
+        columns={columns}
+        data={clients}
+        loading={loading}
+        formFields={formFields}
+        onSave={handleSave}
+        onDelete={handleDelete}
+        addLabel="Add Customer"
+        searchPlaceholder="Search customers..."
+      />
     </div>
   );
 }

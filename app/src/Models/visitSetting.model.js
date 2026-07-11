@@ -7,6 +7,11 @@ const visitingSettingSchema = new mongoose.Schema(
       ref: "Company",
       required: true,
     },
+    companyId: {
+      type: String,
+      required: false,
+      default: ""
+    },
     visitPurpose: [
       {
         id: { type: String, required: true },

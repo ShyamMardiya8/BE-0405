@@ -1,4 +1,4 @@
-import z from "zod";
+import z, { optional } from "zod";
 import ApiErrorHandler from "./ApiErrorHandler";
 
 export const staffValidatorSchema = z.object({
@@ -48,6 +48,10 @@ export const staffValidatorSchema = z.object({
       ),
     })
   ).optional(),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const clientValidationSchema = z.object({
@@ -72,6 +76,10 @@ export const clientValidationSchema = z.object({
     required_error: "location is required",
     invalid_type_error: "website must be a string",
   }),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const authValidation = z.object({
@@ -97,7 +105,7 @@ export const authValidation = z.object({
     invalid_type_error: "Password must be a number",
   }),
 
-  mobileNumber: z.number({
+  phoneNumber: z.number({
     required_error: "Mobile number is required",
     invalid_type_error: "Mobile number must be a number",
   }),
@@ -105,7 +113,7 @@ export const authValidation = z.object({
   additionalNumber: z.number({
     required_error: "Additional number is required",
     invalid_type_error: "Additional number must be a number",
-  }),
+  }).optional(),
 
   role: z.enum(["Super Admin", "Admin", "Employee"], {
     errorMap: () => ({
@@ -119,16 +127,16 @@ export const authValidation = z.object({
   locationTracking: z.boolean({
     required_error: "Location tracking setting is required",
     invalid_type_error: "Location tracking must be a boolean",
-  }),
+  }).optional(),
 
   active: z.boolean({
     required_error: "Active status is required",
     invalid_type_error: "Active status must be a boolean",
-  }),
+  }).optional(),
 
   tasks: z.array(z.string(), {
     message: "Invalid Tasks",
-  }),
+  }).optional(),
 
   location: z.array(
     z.object({
@@ -145,6 +153,10 @@ export const authValidation = z.object({
       ),
     })
   ).optional(),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const formBuilderValidation = z.object({
@@ -169,7 +181,11 @@ export const formBuilderValidation = z.object({
       })
     })
   })
-  )
+  ),
+   companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const attendanceCreateSchema = z.object({
@@ -187,6 +203,10 @@ export const attendanceCreateSchema = z.object({
     lng: z.number({ required_error: "Check-in longitude is required" }),
   }),
   notes: z.string().optional(),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const attendanceUpdateSchema = z.object({
@@ -211,6 +231,10 @@ export const visitCreateSchema = z.object({
     required_error: "Subject is required",
   }),
   status: z.enum(["Pending", "Completed", "Canceled"]).optional(),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const visitUpdateSchema = z.object({
@@ -219,6 +243,10 @@ export const visitUpdateSchema = z.object({
   time: z.string().optional(),
   subject: z.string().optional(),
   status: z.enum(["Pending", "Completed", "Canceled"]).optional(),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const taskCreateSchema = z.object({
@@ -239,6 +267,10 @@ export const taskCreateSchema = z.object({
   type: z.string({
     required_error: "Type is required",
   }),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const taskUpdateSchema = z.object({
@@ -249,6 +281,10 @@ export const taskUpdateSchema = z.object({
   status: z.enum(["Pending", "Completed", "Canceled"]).optional(),
   createdBy: z.string().optional(),
   type: z.string().optional(),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
 });
 
 export const companyOnboardValidation = z.object({
@@ -267,8 +303,42 @@ export const companyOnboardValidation = z.object({
   adminPassword: z.number({ required_error: "Admin password is required" }),
 });
 
+export const expenseCreateSchema = z.object({
+  staffId: z.string({
+    required_error: "Staff ID is required",
+  }),
+  date: z.string({
+    required_error: "Date is required",
+  }),
+  type: z.string({
+    required_error: "Type is required",
+  }),
+  amount: z.number({
+    required_error: "Amount is required",
+  }),
+  description: z.string().optional(),
+  status: z.enum(["Pending", "Approved", "Rejected"]).optional(),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
+});
+
+export const expenseUpdateSchema = z.object({
+  staffId: z.string().optional(),
+  date: z.string().optional(),
+  type: z.string().optional(),
+  amount: z.number().optional(),
+  description: z.string().optional(),
+  status: z.enum(["Pending", "Approved", "Rejected"]).optional(),
+  companyId: z.string({
+    required_error: "companyId is required",
+    invalid_type_error: "companyId must be a String",
+  })
+});
+
 export function validateBody(body, schema) {
-  const validation = schema.safeParse(body);
+const validation = schema.safeParse(body);
   if (!validation.success) {
     const errors = JSON.parse(validation.error.message);
     const error = new ApiErrorHandler("validation error", 400);

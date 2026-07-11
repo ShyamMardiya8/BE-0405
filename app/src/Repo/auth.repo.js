@@ -18,6 +18,7 @@ export const authRepo = {
   },
   findUserByEmailAndPassword: async (email, password) => {
     try {
+      debugger
       const user = await Staff.findOne({ email });
       if (!user) {
         throw new ApiErrorHandler(errMessage.get, 404);

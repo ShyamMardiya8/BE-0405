@@ -13,8 +13,13 @@ export const PUT = wrapHandler(async (req) => {
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
   const body = await req.json();
-  const validatedData = validateBody(body, formBuilderValidation);
-  const updatedForm = await formService.updateForm(id, validatedData);
+  const companyId = req.companyId;
+  const updatedBody = {
+    ...body,
+    companyId
+  }
+  const validatedData = validateBody(updatedBody, formBuilderValidation);
+  await formService.updateForm(id, validatedData);
   return NextResponse.json(
     new ResponseHandler("Form updated Successfully", 200, [], true),
     { status: 200 },

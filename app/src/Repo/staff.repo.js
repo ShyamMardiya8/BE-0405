@@ -15,9 +15,9 @@ export const staffRepo = {
       throw new ApiErrorHandler(error.message, 500);
     }
   },
-  readEmployee: async () => {
+  readEmployee: async (companyId) => {
     try {
-      const readEmployee = await Staff.find({}).select("-password");
+      const readEmployee = await Staff.find({companyId}).select("-password");
       if (!readEmployee) {
         throw new ApiErrorHandler(errMessage.get, 404);
       }

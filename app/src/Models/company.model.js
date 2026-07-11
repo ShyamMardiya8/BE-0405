@@ -26,6 +26,11 @@ const companySchema = new mongoose.Schema({
     trim: true,
     default: "",
   },
+  companyId: {
+    type: String,
+    required: false,
+    default: ""
+  },
 }, { timestamps: true });
 
 const Company = mongoose.models.Company || mongoose.model("Company", companySchema);

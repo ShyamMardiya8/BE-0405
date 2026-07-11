@@ -14,6 +14,8 @@ export const POST = wrapHandler(async (req) => {
       200,
       {
         user: user.user,
+        accessToken: user.token,
+        refreshToken: user.refreshToken
       },
       true
     ),

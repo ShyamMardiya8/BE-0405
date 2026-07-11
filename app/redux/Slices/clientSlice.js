@@ -89,3 +89,5 @@ const clientSlice = createSlice({
 
 export const { clearClientError } = clientSlice.actions;
 export default clientSlice.reducer;
+
+export const customerState = (state) => state.client;

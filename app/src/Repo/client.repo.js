@@ -3,9 +3,10 @@ import Client from "../Models/client.model";
 import ApiErrorHandler from "../utility/ApiErrorHandler";
 
 export const clientRepo = {
-  readClient: async () => {
+  readClient: async (companyId) => {
     try {
-      const readClient = await Client.find({});
+      console.log(companyId, "companyId")
+      const readClient = await Client.find({companyId});
       if (!readClient) {
         throw new ApiErrorHandler(errMessage.get, 404);
       }
@@ -17,6 +18,7 @@ export const clientRepo = {
   },
   addClient: async (clientData) => {
     try {
+      console.log(clientData, "clientData")
       const addClient = await Client.create(clientData);
       if (!addClient) {
         throw new ApiErrorHandler(errMessage.create, 500);

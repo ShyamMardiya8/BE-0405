@@ -168,6 +168,47 @@ const services = {
       }
     },
   ),
+  createStaff: createAsyncThunk(
+    "staff/createStaff",
+    async (staffData, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch("/api/staff/create", {
+          method: "POST",
+          body: JSON.stringify(staffData),
+        });
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to create staff");
+      }
+    },
+  ),
+  updateStaff: createAsyncThunk(
+    "staff/updateStaff",
+    async ({ staffId, staffData }, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch(`/api/staff/update?id=${staffId}`, {
+          method: "PUT",
+          body: JSON.stringify(staffData),
+        });
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to update staff");
+      }
+    },
+  ),
+  deleteStaff: createAsyncThunk(
+    "staff/deleteStaff",
+    async (staffId, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch(`/api/staff/delete?id=${staffId}`, {
+          method: "DELETE",
+        });
+        return { staffId, response };
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to delete staff");
+      }
+    },
+  ),
   fetchView: createAsyncThunk(
     "view/fetchView",
     async (formId, { rejectWithValue }) => {
@@ -217,6 +258,162 @@ const services = {
         return response; // ResponseHandler payload: { data: {...} }
       } catch (error) {
         return rejectWithValue(error.message || "Failed to fetch company details");
+      }
+    },
+  ),
+  fetchVisits: createAsyncThunk(
+    "visit/fetchVisits",
+    async (_, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch("/api/visit/read");
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to fetch visits");
+      }
+    },
+  ),
+  createVisit: createAsyncThunk(
+    "visit/createVisit",
+    async (visitData, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch("/api/visit/create", {
+          method: "POST",
+          body: JSON.stringify(visitData),
+        });
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to create visit");
+      }
+    },
+  ),
+  updateVisit: createAsyncThunk(
+    "visit/updateVisit",
+    async ({ visitId, visitData }, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch(`/api/visit/update?id=${visitId}`, {
+          method: "PUT",
+          body: JSON.stringify(visitData),
+        });
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to update visit");
+      }
+    },
+  ),
+  deleteVisit: createAsyncThunk(
+    "visit/deleteVisit",
+    async (visitId, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch(`/api/visit/delete?id=${visitId}`, {
+          method: "DELETE",
+        });
+        return { visitId, response };
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to delete visit");
+      }
+    },
+  ),
+  fetchTasks: createAsyncThunk(
+    "task/fetchTasks",
+    async (_, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch("/api/task/read");
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to fetch tasks");
+      }
+    },
+  ),
+  createTask: createAsyncThunk(
+    "task/createTask",
+    async (taskData, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch("/api/task/create", {
+          method: "POST",
+          body: JSON.stringify(taskData),
+        });
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to create task");
+      }
+    },
+  ),
+  updateTask: createAsyncThunk(
+    "task/updateTask",
+    async ({ taskId, taskData }, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch(`/api/task/update?id=${taskId}`, {
+          method: "PUT",
+          body: JSON.stringify(taskData),
+        });
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to update task");
+      }
+    },
+  ),
+  deleteTask: createAsyncThunk(
+    "task/deleteTask",
+    async (taskId, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch(`/api/task/delete?id=${taskId}`, {
+          method: "DELETE",
+        });
+        return { taskId, response };
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to delete task");
+      }
+    },
+  ),
+  fetchExpenses: createAsyncThunk(
+    "expense/fetchExpenses",
+    async (_, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch("/api/expense/read");
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to fetch expenses");
+      }
+    },
+  ),
+  createExpense: createAsyncThunk(
+    "expense/createExpense",
+    async (expenseData, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch("/api/expense/create", {
+          method: "POST",
+          body: JSON.stringify(expenseData),
+        });
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to create expense");
+      }
+    },
+  ),
+  updateExpense: createAsyncThunk(
+    "expense/updateExpense",
+    async ({ expenseId, expenseData }, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch(`/api/expense/update?id=${expenseId}`, {
+          method: "PUT",
+          body: JSON.stringify(expenseData),
+        });
+        return response;
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to update expense");
+      }
+    },
+  ),
+  deleteExpense: createAsyncThunk(
+    "expense/deleteExpense",
+    async (expenseId, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch(`/api/expense/delete?id=${expenseId}`, {
+          method: "DELETE",
+        });
+        return { expenseId, response };
+      } catch (error) {
+        return rejectWithValue(error.message || "Failed to delete expense");
       }
     },
   ),
