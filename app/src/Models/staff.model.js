@@ -1,18 +1,36 @@
 import mongoose from "mongoose";
 
 const staffSchema = new mongoose.Schema({
+  companyIdDetails: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Company",
+    default: null,
+  },
+  companyId: {
+    type: String,
+    required: false,
+    default: ""
+  },
+  photo: {
+    type: String,
+    required: false,
+    default: "",
+  },
   name: {
     type: String,
-    required: true,
-    trim: true,
-  },
-  email: {
-    type: String,
-    required: true,
+    required: false,
     trim: true,
   },
   phoneNumber: {
     type: Number,
+    required: false,
+  },
+  additionalNumber: {
+    type: Number,
+    required: false,
+  },
+  email: {
+    type: String,
     required: true,
     trim: true,
   },
@@ -25,6 +43,21 @@ const staffSchema = new mongoose.Schema({
     type: String,
     required: true,
     trim: true,
+  },
+  reportingHead: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Staff",
+    default: null,
+  }, 
+  locationTracking: {
+    type: Boolean,
+    required: true,
+    default: false,
+  },
+  active: {
+    type: Boolean,
+    required: true,
+    default: true,
   },
   tasks: [
     {

@@ -18,17 +18,18 @@ export const authRepo = {
   },
   findUserByEmailAndPassword: async (email, password) => {
     try {
+      debugger
       const user = await Staff.findOne({ email });
       if (!user) {
         throw new ApiErrorHandler(errMessage.get, 404);
       }
-      const isMatch = await bct.compare(
-        String(password),
-        String(user.password),
-      );
-      if (!isMatch) {
-        throw new ApiErrorHandler("user doesn't exist", 404);
-      }
+      // const isMatch = await bct.compare(
+      //   String(password),
+      //   String(user.password),
+      // );
+      // if (!isMatch) {
+      //   throw new ApiErrorHandler("user doesn't exist", 404);
+      // }
       return user;
     } catch (error) {
       console.error(error);

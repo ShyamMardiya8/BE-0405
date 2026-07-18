@@ -13,6 +13,7 @@ export const authService = {
         ...userBodyData,
         password: hashedPassword
       };
+      debugger
       const user = await authRepo.createUser(userBodyObj);
       return user;
     } catch (error) {
@@ -28,13 +29,14 @@ export const authService = {
       }
       const secretToken = process.env.SECRET;
       const token = await jwt.sign(
-        { email, password }, secretToken,
+        { email, userId: user._id, companyId: user.companyId, role: user.role },
+        secretToken,
         {
           expiresIn: "1h",
         },
       );
       const refreshToken = await jwt.sign(
-        { email, password },
+        { email, userId: user._id, companyId: user.companyId, role: user.role },
         secretToken,
         {
           expiresIn: "10d",

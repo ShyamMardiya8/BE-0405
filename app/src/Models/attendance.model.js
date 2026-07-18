@@ -7,6 +7,11 @@ const attendanceSchema = new mongoose.Schema(
       ref: "Staff",
       required: true,
     },
+    companyId: {
+      type: String,
+      required: false,
+      default: ""
+    },
     date: {
       type: String,
       required: true,

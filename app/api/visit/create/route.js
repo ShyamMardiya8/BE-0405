@@ -11,7 +11,12 @@ import ResponseHandler from "@/app/src/utility/ResponseHandler";
 export const POST = wrapHandler(async (req) => {
   await auth(req);
   const body = await req.json();
-  const validatedData = validateBody(body, visitCreateSchema);
+  const companyId = req.companyId;
+  const updatedBody = {
+    ...body,
+    companyId
+  }
+  const validatedData = validateBody(updatedBody, visitCreateSchema);
   const newRecord = await visitService.createVisit(validatedData);
   return NextResponse.json(
     new ResponseHandler("Created Successfully", 200, newRecord, true),

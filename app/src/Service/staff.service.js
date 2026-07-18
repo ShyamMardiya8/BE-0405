@@ -4,6 +4,7 @@ import ApiErrorHandler from "../utility/ApiErrorHandler";
 export const staffService = {
   addEmployee: async (employeeData) => {
     try {
+      debugger
       const employee = await staffRepo.createEmployee(employeeData);
       return employee;
     } catch (error) {
@@ -11,15 +12,25 @@ export const staffService = {
       throw new ApiErrorHandler(error.message, 500);
     }
   },
-  readEmployee: async () => {
+  readEmployee: async (companyId) => {
     try {
-      const employeesData = await staffRepo.readEmployee();
+      const employeesData = await staffRepo.readEmployee(companyId);
       return employeesData;
     } catch (error) {
       console.error(error);
       throw new ApiErrorHandler(error.message, 500);
     }
   },
+   readEmployeeByEmail: async (email) => {
+    try {
+      const employeesData = await staffRepo.readEmployeeByEmail(email);
+      return employeesData;
+    } catch (error) {
+      console.error(error);
+      throw new ApiErrorHandler(error.message, 500);
+    }
+  },
+
   updateEmployee: async (employeeId, employeeBodyData) => {
     try {
       const employeesData = await staffRepo.updateEmployee(employeeId, employeeBodyData);

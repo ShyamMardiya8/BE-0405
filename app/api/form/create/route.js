@@ -9,9 +9,15 @@ import {
 import ResponseHandler from "@/app/src/utility/ResponseHandler";
 
 export const POST = wrapHandler(async (req) => {
-  await auth(req);
+  const staff = await auth(req);
   const body = await req.json();
-  const validatedData = validateBody(body, formBuilderValidation);
+  const companyId = req.companyId;
+  const updatedBody = {
+    ...body,
+    companyId,
+    staffId: body.staffId || staff._id.toString(),
+  };
+  const validatedData = validateBody(updatedBody, formBuilderValidation);
   const createdForm = await formService.createForm(validatedData);
   return NextResponse.json(
     new ResponseHandler("Form Created Successfully", 200, createdForm, true),
