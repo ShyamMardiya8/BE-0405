@@ -236,6 +236,19 @@ const services = {
       }
     }
   ),
+  fetchSubmissions: createAsyncThunk(
+    "view/fetchSubmissions",
+    async (_, { rejectWithValue }) => {
+      try {
+        const response = await apiFetch("/api/view/submissions");
+        return response;
+      } catch (error) {
+        return rejectWithValue(
+          error.message || "Failed to fetch form submissions"
+        );
+      }
+    }
+  ),
   onboardCompany: createAsyncThunk(
     "company/onboardCompany",
     async (onboardData, { rejectWithValue }) => {
