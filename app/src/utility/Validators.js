@@ -163,26 +163,47 @@ export const formBuilderValidation = z.object({
   staffId: z.string({
       required_error: "StaffId is required",
       invalid_type_error: "StaffId must be a String",
-  }),
+  }).optional(),
   title: z.string({
       required_error: "title is required",
       invalid_type_error: "title must be a String",
   }),
   fields: z.array(
     z.object({
-    label: z.string({
-      required_error: "label is required",
-      invalid_type_error: "label must be a String",
-    }),
-    fieldType: z.enum(["text", "number", "email", "checkbox", "radio", "file", "date"], {
-      errorMap: () => ({
-      required_error: "Please select a valid field type",
-      invalid_type_error: "fieldType must be a String",
+      label: z.string({
+        required_error: "label is required",
+        invalid_type_error: "label must be a String",
+      }),
+      fieldType: z.enum(["text", "number", "email", "checkbox", "radio", "file", "date"], {
+        errorMap: () => ({
+          required_error: "Please select a valid field type",
+          invalid_type_error: "fieldType must be a String",
+        })
       })
     })
-  })
-  ),
-   companyId: z.string({
+  ).optional(),
+  sections: z.array(
+    z.object({
+      name: z.string({
+        required_error: "Section name is required",
+      }),
+      active: z.boolean().default(true),
+      fields: z.array(
+        z.object({
+          label: z.string({
+            required_error: "label is required",
+          }),
+          fieldType: z.enum(["text", "number", "email", "checkbox", "radio", "file", "date"], {
+            errorMap: () => ({
+              required_error: "Please select a valid field type",
+            })
+          }),
+          required: z.boolean().default(false),
+        })
+      ).default([])
+    })
+  ).optional(),
+  companyId: z.string({
     required_error: "companyId is required",
     invalid_type_error: "companyId must be a String",
   })
