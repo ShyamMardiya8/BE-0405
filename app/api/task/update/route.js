@@ -18,12 +18,7 @@ export const PUT = wrapHandler(async (req) => {
   }
 
   const body = await req.json();
-  const companyId = req.companyId;
-  const updatedBody = {
-    ...body,
-    companyId
-  }
-  const validatedData = validateBody(updatedBody, taskUpdateSchema);
+  const validatedData = validateBody(body, taskUpdateSchema);
   const updatedRecord = await taskService.updateTask(id, validatedData);
   return NextResponse.json(
     new ResponseHandler("Updated Successfully", 200, updatedRecord, true),

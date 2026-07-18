@@ -1,11 +1,6 @@
 import mongoose from "mongoose";
 
 const clientSchema = new mongoose.Schema({
-  companyId: {
-    type: String,
-    required: false,
-    default: ""
-  },
   name: {
     type: String,
     required: true,

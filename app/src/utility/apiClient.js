@@ -10,7 +10,7 @@ export async function apiFetch(endpoint, options = {}) {
 
   // Retrieve token from localStorage if in client context
   if (typeof window !== "undefined") {
-    const token = localStorage.getItem("token"); 
+    const token = localStorage.getItem("token");
     if (token) {
       defaultHeaders["Authorization"] = `Bearer ${token}`;
     }

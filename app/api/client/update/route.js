@@ -13,12 +13,7 @@ export const PUT = wrapHandler(async (req) => {
   const { searchParams } = new URL(req.url);
   const clientId = searchParams.get("id");
   const body = await req.json();
-  const companyId = req.companyId;
-  const updatedBody = {
-    ...body,
-    companyId
-  }
-  const validatedData = validateBody(updatedBody, clientValidationSchema);
+  const validatedData = validateBody(body, clientValidationSchema);
   const fetchedClientData = await clientService.updateClient(
     clientId,
     validatedData,

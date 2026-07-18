@@ -28,7 +28,7 @@ export const auth = async (req) => {
     if (!findUser) {
       throw new ApiErrorHandler("user does not exist", 404);
     }
-    req.companyId = findUser.companyId
+
     return findUser;
   } catch (error) {
     if (error instanceof ApiErrorHandler) {

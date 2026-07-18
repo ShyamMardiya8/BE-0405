@@ -11,12 +11,7 @@ import auth from "@/app/src/Middleware/auth";
 export const POST = wrapHandler(async (req) => {
   await auth(req);
   const body = await req.json();
-  const companyId = req.companyId;
-  const updatedBody = {
-    ...body,
-    companyId
-  }
-  const validatedData = validateBody(updatedBody, clientValidationSchema);
+  const validatedData = validateBody(body, clientValidationSchema);
   const fetchedClientData = await clientService.createClient(validatedData);
   return NextResponse.json(
     new ResponseHandler("Created Successfully", 200, fetchedClientData, true),
