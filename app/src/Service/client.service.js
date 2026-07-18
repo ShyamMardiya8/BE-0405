@@ -2,9 +2,9 @@ import clientRepo from "../Repo/client.repo";
 import ApiErrorHandler from "../utility/ApiErrorHandler";
 
 export const clientService = {
-  readClient: async (companyId) => {
+  readClient: async (params) => {
     try {
-      const fetchedFromDB = await clientRepo.readClient(companyId);
+      const fetchedFromDB = await clientRepo.readClient();
       return fetchedFromDB;
     } catch (error) {
       console.error(error, "Error while reading client");

@@ -1,11 +1,6 @@
 import mongoose from "mongoose";
 
 const taskSchema = new mongoose.Schema({
-  companyId: {
-      type: String,
-      required: false,
-      default: ""
-  },
   staffId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Staff",

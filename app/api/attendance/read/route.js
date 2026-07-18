@@ -17,7 +17,7 @@ export const GET = wrapHandler(async (req) => {
   if (id) query._id = id;
   if (staffId) query.staffId = staffId;
   if (date) query.date = date;
-  query.companyId = req.companyId;
+
   const records = await attendanceService.readAttendance(query);
   return NextResponse.json(
     new ResponseHandler("Fetched Successfully", 200, records, true),

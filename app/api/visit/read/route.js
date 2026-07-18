@@ -19,7 +19,7 @@ export const GET = wrapHandler(async (req) => {
   if (staffId) query.staffId = staffId;
   if (clientId) query.clientId = clientId;
   if (status) query.status = status;
-  query.companyId = req.companyId;
+
   const records = await visitService.readVisit(query);
   return NextResponse.json(
     new ResponseHandler("Fetched Successfully", 200, records, true),

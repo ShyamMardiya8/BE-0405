@@ -13,12 +13,7 @@ export const PUT = wrapHandler(async (req) => {
   const { searchParams } = new URL(req.url);
   const employeeId = searchParams.get("id");
   const body = await req.json();
-  const companyId = req.companyId;
-  const updatedBody = {
-    ...body,
-    companyId
-  }
-  const validatedData = validateBody(updatedBody, staffValidatorSchema);
+  const validatedData = validateBody(body, staffValidatorSchema);
   const updatedExistingEmployee = await staffService.updateEmployee(
     employeeId,
     validatedData,

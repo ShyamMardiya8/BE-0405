@@ -24,8 +24,6 @@ export const GET = wrapHandler(async (req) => {
   if (createdBy) query.createdBy = createdBy;
   if (type) query.type = type;
 
-  query.companyId = req.companyId;
-
   const records = await taskService.readTask(query);
   return NextResponse.json(
     new ResponseHandler("Fetched Successfully", 200, records, true),
